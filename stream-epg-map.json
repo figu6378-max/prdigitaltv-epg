@@ -1793,13 +1793,13 @@
     "groupTitle": "MOVIES",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/10161.jpg?62962"
   },
-  "canalcinema": {
+  "canalpluscinema": {
     "tvgId": "canalpluscinema.fr",
     "displayName": "CANAL+ CINEMA ᴿᴬᵂ",
     "groupTitle": "movies",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/10026.jpg?68965"
   },
-  "cinefamilly": {
+  "cineplusfamilly": {
     "tvgId": "cineplusamiz.fr",
     "displayName": "CINE+ FAMILLY",
     "groupTitle": "movies",
@@ -1846,6 +1846,30 @@
     "displayName": "NEWSMAX HD",
     "groupTitle": "NEWS",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602"
+  },
+  "teleoncetv": {
+    "tvgId": "WLII.pr",
+    "displayName": "Teleonce Puerto Rico",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://picons.cmshulk.com/picons/1734963.png"
+  },
+  "wipr": {
+    "tvgId": "WIPR.pr",
+    "displayName": "WIPR TV Canal 6",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://picons.cmshulk.com/picons/1734956.png"
+  },
+  "wiprcanal6": {
+    "tvgId": "WIPR.pr",
+    "displayName": "WIPR TV Canal 6",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://picons.cmshulk.com/picons/1447891.png"
+  },
+  "wiprtv": {
+    "tvgId": "WIPR.pr",
+    "displayName": "WIPR TV Canal 6",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://picons.cmshulk.com/picons/1526269.png"
   },
   "megatv": {
     "tvgId": "MEGDTV.pr",
@@ -2429,17 +2453,53 @@
     "groupTitle": "USA GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/3263.png?4746"
   },
+  "wapa": {
+    "tvgId": "WAPA.pr",
+    "displayName": "WAPA TV",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://picons.cmshulk.com/picons/iptvlogos/WAPA_TV.png"
+  },
   "wapa2": {
     "tvgId": "WAPADT2.pr",
     "displayName": "WAPA 2",
     "groupTitle": "PUERTO RICO",
     "icon": "http://picons.cmshulk.com/picons/logos/WAPA-2-HD.png"
   },
+  "wapaamerica": {
+    "tvgId": "WAPAAM.pr",
+    "displayName": "WAPA América",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602"
+  },
+  "wapalatinamerica": {
+    "tvgId": "WAPAAM.pr",
+    "displayName": "WAPA América",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://103.176.90.118/picons/logos/logos/WAPA-LATIN-AMERICA.png"
+  },
   "telemundopuertorico": {
     "tvgId": "WKAQ.pr",
     "displayName": "Telemundo Puerto Rico",
     "groupTitle": "PUERTO RICO",
     "icon": "http://picons.cmshulk.com/picons/iptvlogos/TELEMUNDO.png"
+  },
+  "telemundo2wkaq": {
+    "tvgId": "WKAQ.pr",
+    "displayName": "Telemundo Puerto Rico",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://51.158.145.100/picons/logos/logos/Telemundo.png"
+  },
+  "wkaqtvtelemundopuertorico": {
+    "tvgId": "WKAQ.pr",
+    "displayName": "Telemundo Puerto Rico",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://103.176.90.118/picons/logos/logos/WKAQ-TV.png"
+  },
+  "punto2wkaqdt2": {
+    "tvgId": "WKAQDT2.pr",
+    "displayName": "T2 - Puerto Rico",
+    "groupTitle": "PUERTO RICO",
+    "icon": "http://51.158.145.100/picons/logos/LATINO/PUNTO-2.png"
   },
   "aecanada": {
     "tvgId": "AandE.ca",
@@ -2579,7 +2639,7 @@
     "groupTitle": "CANADA GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/3891.png?94704"
   },
-  "crimeinverstigation": {
+  "crimeplusinverstigation": {
     "tvgId": "CrimeInvestigation.ca",
     "displayName": "CRIME + INVERSTIGATION",
     "groupTitle": "CANADA GENERAL",
@@ -2667,7 +2727,7 @@
     "tvgId": "DocumentaryChannel.ca",
     "displayName": "DOCUMENTARY",
     "groupTitle": "CANADA GENERAL",
-    "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/15462.png?ver=40602"
+    "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/12440.png?38880"
   },
   "dtour": {
     "tvgId": "Dtour.ca",
@@ -2789,31 +2849,31 @@
     "groupTitle": "ESPA�A GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/14591.png?48021"
   },
-  "mdeportes1": {
+  "mplusdeportes1": {
     "tvgId": "mdeportes1.es",
     "displayName": "M+ DEPORTES 1",
     "groupTitle": "ESPA�A GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/11367.jpg?ver=37776"
   },
-  "mdeportes2": {
+  "mplusdeportes2": {
     "tvgId": "mdeportes2.es",
     "displayName": "M+ DEPORTES 2",
     "groupTitle": "ESPA�A GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/14609.png?98646"
   },
-  "mdeportes3": {
+  "mplusdeportes3": {
     "tvgId": "mdeportes3.es",
     "displayName": "M+ DEPORTES 3",
     "groupTitle": "ESPA�A GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/14610.png?37407"
   },
-  "mdeportes4": {
+  "mplusdeportes4": {
     "tvgId": "mdeportes4.es",
     "displayName": "M+ DEPORTES 4",
     "groupTitle": "ESPA�A GENERAL",
     "icon": "http://photo-tmdb.com/stalker_portal/misc/logos/320/14611.png?66043"
   },
-  "mdeportes6": {
+  "mplusdeportes6": {
     "tvgId": "mdeportes5.es",
     "displayName": "M+ DEPORTES 6",
     "groupTitle": "ESPA�A GENERAL",
