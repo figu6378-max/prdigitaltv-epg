@@ -17,6 +17,7 @@ function decodeHtml(s) {
 function normalize(s) {
   return decodeHtml(s)
     .replace(/^[^:]+:\s*/, '')       // strip prefix: "US: ", "GO: ", "◉: "
+    .replace(/\+/g, 'plus')           // "WAPA+" is a different channel from "WAPA"
     .replace(/[^a-z0-9]/gi, '')      // alphanumeric only
     .toLowerCase()
     .replace(/(hd|fhd|uhd|4k|hevc)$/, ''); // strip quality suffix
@@ -70,20 +71,20 @@ async function main() {
   for (const ch of allowlist.channels) {
     const disc = discMap.get(ch['tvg-id']);
     const displayName = ch.displayName || disc?.displayName || ch['tvg-id'];
-    const key = normalize(displayName);
-    const stream = streamIndex.get(key);
+    // streamNames: extra names a provider uses for this channel (e.g. "LA: TELE ONCE TV" for WLII.pr)
+    const keys = [displayName, ...(ch.streamNames ?? [])].map(normalize);
+    const found = keys.map(k => streamIndex.get(k)).filter(Boolean);
 
-    if (stream) {
+    for (const stream of found) {
       mapping[normalize(stream.name)] = {
         tvgId: ch['tvg-id'],
         displayName: displayName.replace(/^[^:]+:\s*/, '').trim(),
         groupTitle: ch.category,
         icon: stream.stream_icon || '',
       };
-      matched++;
-    } else {
-      unmatched.push({ id: ch['tvg-id'], displayName, key });
     }
+    if (found.length) matched++;
+    else unmatched.push({ id: ch['tvg-id'], displayName, key: keys[0] });
   }
 
   console.log(`[stream-map] Matched: ${matched} / ${allowlist.channels.length}`);

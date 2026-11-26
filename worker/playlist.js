@@ -17,6 +17,7 @@ function normalize(s) {
   return s
     .replace(/&amp;/g, '').replace(/&[a-z]+;/gi, '')
     .replace(/^[^:]+:\s*/, '')
+    .replace(/\+/g, 'plus')           // "WAPA+" is a different channel from "WAPA"
     .replace(/[^a-z0-9]/gi, '')
     .toLowerCase()
     .replace(/(hd|fhd|uhd|4k|hevc)$/, '');

@@ -1750,7 +1750,8 @@
     {
       "tvg-id": "WLII.pr",
       "category": "PUERTO RICO",
-      "displayName": "Teleonce Puerto Rico"
+      "displayName": "Teleonce Puerto Rico",
+      "streamNames": ["LA: TELE ONCE TV"]
     },
     {
       "tvg-id": "WLIIDT2.pr",
@@ -1760,7 +1761,8 @@
     {
       "tvg-id": "WIPR.pr",
       "category": "PUERTO RICO",
-      "displayName": "WIPR TV Canal 6"
+      "displayName": "WIPR TV Canal 6",
+      "streamNames": ["LA: WIPR", "LA: WIPR (CANAL 6)", "LA: WIPR-TV"]
     },
     {
       "tvg-id": "WSTE.pr",
@@ -2602,7 +2604,8 @@
     {
       "tvg-id": "WAPA.pr",
       "category": "PUERTO RICO",
-      "displayName": "WAPA TV"
+      "displayName": "WAPA TV",
+      "streamNames": ["LA: WAPA"]
     },
     {
       "tvg-id": "WAPADT2.pr",
@@ -2612,12 +2615,14 @@
     {
       "tvg-id": "WAPAAM.pr",
       "category": "PUERTO RICO",
-      "displayName": "WAPA América"
+      "displayName": "WAPA América",
+      "streamNames": ["LA: WAPA AMERICA", "LA: WAPA LATIN AMERICA"]
     },
     {
       "tvg-id": "WKAQ.pr",
       "category": "PUERTO RICO",
-      "displayName": "Telemundo Puerto Rico"
+      "displayName": "Telemundo Puerto Rico",
+      "streamNames": ["LA: TELEMUNDO 2 (WKAQ)", "LA: WKAQ-TV (TELEMUNDO PUERTO RICO)"]
     },
     {
       "tvg-id": "WKAQ.us",
@@ -2630,7 +2635,8 @@
     {
       "tvg-id": "WKAQDT2.pr",
       "category": "PUERTO RICO",
-      "displayName": "T2 - Puerto Rico"
+      "displayName": "T2 - Puerto Rico",
+      "streamNames": ["LA: PUNTO 2 (WKAQ-DT2)"]
     },
     {
       "tvg-id": "WAPADeportes.pr",
