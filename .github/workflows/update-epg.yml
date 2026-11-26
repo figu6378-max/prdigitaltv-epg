@@ -15,12 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    environment: github-pages   # same secrets scope as before the build/deploy split
+    outputs:
+      reason: ${{ steps.pipeline.outputs.reason }}
 
     steps:
       - name: Checkout repository
@@ -81,6 +81,7 @@ jobs:
           EOF
 
       - name: Run EPG pipeline
+        id: pipeline
         env:
           PROVIDER_EPG_URL: ${{ secrets.PROVIDER_EPG_URL }}
           PROVIDER_EPG_URL_2: ${{ secrets.PROVIDER_EPG_URL_2 }}
@@ -89,10 +90,17 @@ jobs:
         run: |
           set -o pipefail
           node src/index.js 2>&1 | tee /tmp/epg-pipeline.log
-          P1_CH=$(grep -oP 'epg\.xml written — \K[0-9]+(?= channels)' /tmp/epg-pipeline.log | tail -1)
-          P1_PR=$(grep -oP 'epg\.xml written — [0-9]+ channels, \K[0-9]+(?= programmes)' /tmp/epg-pipeline.log | tail -1)
-          P2_CH=$(grep -oP 'epg2\.xml written — \K[0-9]+(?= channels)' /tmp/epg-pipeline.log | tail -1)
-          P2_PR=$(grep -oP 'epg2\.xml written — [0-9]+ channels, \K[0-9]+(?= programmes)' /tmp/epg-pipeline.log | tail -1)
+          # index.js exits 0 when every provider fails: stop here so the old guide is not redeployed
+          if grep -q 'Cannot fetch any provider EPG' /tmp/epg-pipeline.log; then
+            echo "reason=no_provider" >> "$GITHUB_OUTPUT"
+            echo "::error title=EPG providers unavailable::No provider EPG could be downloaded. Deploy skipped; the published guide is unchanged."
+            exit 1
+          fi
+          # The counts are informational: a missing match must not fail the step
+          P1_CH=$(grep -oP 'epg\.xml written — \K[0-9]+(?= channels)' /tmp/epg-pipeline.log | tail -1 || true)
+          P1_PR=$(grep -oP 'epg\.xml written — [0-9]+ channels, \K[0-9]+(?= programmes)' /tmp/epg-pipeline.log | tail -1 || true)
+          P2_CH=$(grep -oP 'epg2\.xml written — \K[0-9]+(?= channels)' /tmp/epg-pipeline.log | tail -1 || true)
+          P2_PR=$(grep -oP 'epg2\.xml written — [0-9]+ channels, \K[0-9]+(?= programmes)' /tmp/epg-pipeline.log | tail -1 || true)
           echo "EPG_P1_CHANNELS=${P1_CH:-?}" >> $GITHUB_ENV
           echo "EPG_P1_PROGRAMMES=${P1_PR:-?}" >> $GITHUB_ENV
           echo "EPG_P2_CHANNELS=${P2_CH:-?}" >> $GITHUB_ENV
@@ -131,17 +139,48 @@ jobs:
         with:
           path: _site
 
+  # Separate job: deploying in the same job sometimes failed with 'No artifacts named "github-pages"'
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+
+    steps:
       - name: Deploy to Pages
         id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
 
+      - name: Wait before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry deploy to Pages
+        id: retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: github-pages
+
+    steps:
       - name: Notify admin via GHL SMS on failure
-        if: failure()
         env:
           GHL_API_KEY: ${{ secrets.GHL_API_KEY }}
+          REASON: ${{ needs.build.outputs.reason }}
         run: |
           TS=$(date -u '+%Y-%m-%d %H:%M UTC')
           MSG="❌ EPG PRDigitalTV FALLO en actualizacion. Revisar GitHub Actions. | $TS"
+          if [ "$REASON" = "no_provider" ]; then
+            MSG="❌ EPG PRDigitalTV: proveedores no disponibles. Se mantiene la guia anterior. | $TS"
+          fi
           echo "Sending SMS notification..."
           RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "https://services.leadconnectorhq.com/conversations/messages" \
             -H "Authorization: Bearer $GHL_API_KEY" \
